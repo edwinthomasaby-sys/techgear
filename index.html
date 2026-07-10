@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techgear</title>
+
+    <!-- Bootstrap  -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+
+    <!-- favicon  -->
+    <link rel="icon" type="image/png" href="data:image/png;base64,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">
+
+</head>
+<body>
+
+    <!-- header  -->
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+
+
+
+    <nav class="navbar bg-body-tertiary m-2 p-2">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+      <img src="data:image/png;base64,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" alt="Logo" width="30" height="24" class="d-inline-block align-text-top">
+      TechGear
+    </a>
+    <ul class="nav justify-content-center">
+  <li class="nav-item">
+    <a class="nav-link active" aria-current="page" href="#">Home</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="#cat">Categories</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="#pro">Products</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link " href="#cnt">Contact</a>
+  </li>
+</ul>
+  </div>
+</nav>
+
+
+
+    <!-- banner  -->
+
+    <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHD0HcVGS_AJy98_8mifHFHWQxXoDYM_8BNSJyrPZuGg&s=10" class="d-block w-100"
+  style="height: 500px; object-fit: cover;" alt="...">
+       
+    </div>
+    <div class="carousel-item">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROQ24tNN-r0pHDPmQyEMk-Cv8Tcrz9a-_Crk_FjHiP3Q&s=10" class="d-block w-100"   style="height: 500px; object-fit: cover;" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqhM6-JYXEdp42FSEHG7P3Yl_VGm3G7Ny3oL6HpNwPrg&s=10" class="d-block w-100"   style="height: 500px; object-fit: cover;" alt="...">
+    </div>
+  </div>
+</div>
+
+
+
+
+
+     <!-- categories card  -->
+   <section id="cat" class="my-5 py-4">
+
+  <h3 class="text-center mb-4">Shop by Category</h3>
+
+  <div class="row g-3">
+
+    <div class="col-1"></div>
+
+    <!-- Card 1 -->
+    <div class="col-2">
+      <div class="card w-100 h-100">
+
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtbdPf0z5ski8J7baN1dnG8MWY-R4d6U2OYFtMsTyzhA&s=10"
+          class="card-img-top object-fit-cover"
+          style="height: 180px;"
+          alt="Laptop">
+
+        <div class="card-body text-center">
+          <p class="card-text">Laptops</p>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- Card 2 -->
+    <div class="col-2">
+      <div class="card w-100 h-100">
+
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmfSghU0NG6YozqsTv_c46iFVXk3aIHR5b1RAhatSEnQ&s=10"
+          class="card-img-top object-fit-cover"
+          style="height: 180px;"
+          alt="Phone">
+
+        <div class="card-body text-center">
+          <p class="card-text">Smartphones</p>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- Card 3 -->
+    <div class="col-2">
+      <div class="card w-100 h-100">
+
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqx6VxnS3CzXTdgAmmg9R6ngbPZ0dHNgeUzm0Bp3f3gw&s=10"
+          class="card-img-top object-fit-cover"
+          style="height: 180px;"
+          alt="Audio">
+
+        <div class="card-body text-center">
+          <p class="card-text">Audio</p>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- Card 4 -->
+    <div class="col-2">
+      <div class="card w-100 h-100">
+
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3UkOQyWkIxmVtsqDFjpd0pUwCJQt4owzdj4h5gL4arw&s=10"
+          class="card-img-top object-fit-cover"
+          style="height: 180px;"
+          alt="Accessories">
+
+        <div class="card-body text-center">
+          <p class="card-text">Accessories</p>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- Card 5 -->
+    <div class="col-2">
+      <div class="card w-100 h-100">
+
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8WuZP6i0-op7cfXi6JDPCtwyspoqeaJEdbWBfKpNuSQ&s=10"
+          class="card-img-top object-fit-cover"
+          style="height: 180px;"
+          alt="Wearables">
+
+        <div class="card-body text-center">
+          <p class="card-text">Wearables</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="col-1"></div>
+
+  </div>
+
+</section>
+
+    <!-- cards  -->
+
+    <section class="my-5">
+
+  <h3 class="text-center mb-4">Featured Products</h3>
+
+  <div class="row m-4 g-3">
+
+    <!-- ================= CARD 1 ================= -->
+     
+    <div id="pro" class="col-3">
+
+      <div class="card w-100 h-100">
+
+        <img
+          src="https://rukmini1.flixcart.com/image/1500/1500/xif0q/computer/q/r/y/-enriched-transparent-original-imahg53uzqygvzdc.png?q=70"
+          class="card-img-top object-fit-contain"
+          style="height: 280px;"
+          alt="Acer Aspire 7">
+
+        <div class="card-body">
+
+          <h5 class="card-text m-2 p-2">
+            Acer Aspire 7<br>$800
+          </h5>
+
+          <div class="btn-group"
+               role="group"
+               aria-label="Acer product buttons">
+
+            <!-- Modal Button -->
+            <button
+              type="button"
+              class="btn btn-light"
+              data-bs-toggle="modal"
+              data-bs-target="#acerModal">
+              View Details
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-info">
+              Add to Cart
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- ================= CARD 2 ================= -->
+    <div class="col-3">
+
+      <div class="card w-100 h-100">
+
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9qT_frV6BnOUDWIVVXfxw_gZYys6AhurDvJuwOF2UjA&s=10"
+          class="card-img-top object-fit-contain"
+          style="height: 280px;"
+          alt="iPhone 17 Pro">
+
+        <div class="card-body">
+
+          <h5 class="card-text m-2 p-2">
+            iPhone 17 Pro<br>$1200
+          </h5>
+
+          <div class="btn-group"
+               role="group"
+               aria-label="iPhone product buttons">
+
+            <button
+              type="button"
+              class="btn btn-light"
+              data-bs-toggle="modal"
+              data-bs-target="#iphoneModal">
+              View Details
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-info">
+              Add to Cart
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- ================= CARD 3 ================= -->
+    <div class="col-3">
+
+      <div class="card w-100 h-100">
+
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrS0_68ovtPSXB2uYMZDX-SjdsgoPRcdefH07NMuSG5Q&s=10"
+          class="card-img-top object-fit-contain"
+          style="height: 280px;"
+          alt="Rock-n-Roll H6">
+
+        <div class="card-body">
+
+          <h5 class="card-text m-2 p-2">
+            Rock-n-Roll H6<br>$500
+          </h5>
+
+          <div class="btn-group"
+               role="group"
+               aria-label="Headphone product buttons">
+
+            <button
+              type="button"
+              class="btn btn-light"
+              data-bs-toggle="modal"
+              data-bs-target="#headphoneModal">
+              View Details
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-info">
+              Add to Cart
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- ================= CARD 4 ================= -->
+    <div class="col-3">
+
+      <div class="card w-100 h-100">
+
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcGfuZI58egpvTN0hpX8ybcOI-4Qaw0WCIBxpH9x14BQ&s=10"
+          class="card-img-top object-fit-contain"
+          style="height: 280px;"
+          alt="Smart Watch">
+
+        <div class="card-body">
+
+          <h5 class="card-text m-2 p-2">
+            Smart Watch<br>$400
+          </h5>
+
+          <div class="btn-group"
+               role="group"
+               aria-label="Smart watch product buttons">
+
+            <button
+              type="button"
+              class="btn btn-light"
+              data-bs-toggle="modal"
+              data-bs-target="#watchModal">
+              View Details
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-info">
+              Add to Cart
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- modal 1  -->
+
+<div
+  class="modal fade"
+  id="acerModal"
+  tabindex="-1"
+  aria-labelledby="acerModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+
+        <h5
+          class="modal-title"
+          id="acerModalLabel">
+          Acer Aspire 7
+        </h5>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal">
+        </button>
+
+      </div>
+
+      <div class="modal-body text-center">
+
+        <img
+          src="https://rukmini1.flixcart.com/image/1500/1500/xif0q/computer/q/r/y/-enriched-transparent-original-imahg53uzqygvzdc.png?q=70"
+          class="img-fluid mb-3"
+          style="height: 200px;"
+          alt="Acer Aspire 7">
+
+        <p>
+          Powerful laptop suitable for gaming,
+          programming and professional work.
+        </p>
+
+        <p><strong>Processor:</strong> Intel Core i5</p>
+        <p><strong>RAM:</strong> 16 GB</p>
+        <p><strong>Storage:</strong> 512 GB SSD</p>
+        <p><strong>Price:</strong> $800</p>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-bs-dismiss="modal">
+          Close
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-info">
+          Add to Cart
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- modall 2  -->
+
+<div
+  class="modal fade"
+  id="iphoneModal"
+  tabindex="-1"
+  aria-labelledby="iphoneModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+
+        <h5
+          class="modal-title"
+          id="iphoneModalLabel">
+          iPhone 17 Pro
+        </h5>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal">
+        </button>
+
+      </div>
+
+      <div class="modal-body text-center">
+
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9qT_frV6BnOUDWIVVXfxw_gZYys6AhurDvJuwOF2UjA&s=10"
+          class="img-fluid mb-3"
+          style="height: 200px;"
+          alt="iPhone 17 Pro">
+
+        <p>
+          Premium smartphone with powerful performance,
+          advanced cameras and a high-quality display.
+        </p>
+
+        <p><strong>Display:</strong> Super Retina Display</p>
+        <p><strong>Storage:</strong> 256 GB</p>
+        <p><strong>Camera:</strong> Pro Camera System</p>
+        <p><strong>Price:</strong> $1200</p>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-bs-dismiss="modal">
+          Close
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-info">
+          Add to Cart
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- modal 3 -->
+<div
+  class="modal fade"
+  id="headphoneModal"
+  tabindex="-1"
+  aria-labelledby="headphoneModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+
+        <h5
+          class="modal-title"
+          id="headphoneModalLabel">
+          Rock-n-Roll H6
+        </h5>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal">
+        </button>
+
+      </div>
+
+      <div class="modal-body text-center">
+
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrS0_68ovtPSXB2uYMZDX-SjdsgoPRcdefH07NMuSG5Q&s=10"
+          class="img-fluid mb-3"
+          style="height: 200px;"
+          alt="Rock-n-Roll H6">
+
+        <p>
+          Wireless headphones designed for immersive
+          music and comfortable long-term listening.
+        </p>
+
+        <p><strong>Connection:</strong> Bluetooth</p>
+        <p><strong>Battery:</strong> Up to 30 Hours</p>
+        <p><strong>Feature:</strong> Noise Cancellation</p>
+        <p><strong>Price:</strong> $500</p>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-bs-dismiss="modal">
+          Close
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-info">
+          Add to Cart
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- modal 4  -->
+<div
+  class="modal fade"
+  id="watchModal"
+  tabindex="-1"
+  aria-labelledby="watchModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+
+        <h5
+          class="modal-title"
+          id="watchModalLabel">
+          Smart Watch
+        </h5>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal">
+        </button>
+
+      </div>
+
+      <div class="modal-body text-center">
+
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcGfuZI58egpvTN0hpX8ybcOI-4Qaw0WCIBxpH9x14BQ&s=10"
+          class="img-fluid mb-3"
+          style="height: 200px;"
+          alt="Smart Watch">
+
+        <p>
+          Smart wearable for fitness tracking,
+          notifications and everyday activity monitoring.
+        </p>
+
+        <p><strong>Display:</strong> AMOLED</p>
+        <p><strong>Feature:</strong> Fitness Tracking</p>
+        <p><strong>Battery:</strong> Up to 7 Days</p>
+        <p><strong>Price:</strong> $400</p>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-bs-dismiss="modal">
+          Close
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-info">
+          Add to Cart
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+    <!-- pagination  -->
+     
+
+    <nav aria-label="Page navigation example">
+  <ul class="pagination justify-content-center">
+    <li class="page-item">
+      <a class="page-link" href="#" aria-label="Previous">
+        <span aria-hidden="true">&laquo;</span>
+      </a>
+    </li>
+    <li class="page-item"><a class="page-link" href="#">1</a></li>
+    <li class="page-item"><a class="page-link" href="#">2</a></li>
+    <li class="page-item"><a class="page-link" href="#">3</a></li>
+    <li class="page-item"><a class="page-link" href="#">4</a></li>
+    <li class="page-item"><a class="page-link" href="#">5</a></li>
+    <li class="page-item">
+      <a class="page-link" href="#" aria-label="Next">
+        <span aria-hidden="true">&raquo;</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+
+    <!-- accordian  -->
+     <h3 class="text-center m-4" >Frequently Asked Questions</h3>
+    <div class="accordion" id="accordionExample">
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+        How can I track my order
+      </button>
+    </h2>
+    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+      <div class="accordion-body">
+        <strong>You can track your order by visiting the **Track Order** section on our website. Enter your **Order ID** and the **email address or phone number** used during purchase to view the latest shipping status and estimated delivery date.
+
+        You can also use the tracking link sent to your registered email once your order has been shipped.
+
+      </div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+        What is your return policy
+      </button>
+    </h2>
+    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+      <div class="accordion-body">
+        <strong>This is the second item’s accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
+      </div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+        Do you offer international shipping
+      </button>
+    </h2>
+    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+      <div class="accordion-body">
+        <strong>This is the third item’s accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
+      </div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+        What payment methods do you accept
+      </button>
+    </h2>
+    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+      <div class="accordion-body">
+        <strong>This is the third item’s accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+    
+  
+
+
+
+
+
+    <!-- form  -->
+     <center>
+        <h3 id="cnt" class="m-4 p-2">Contact Us</h3>
+    <form  style="width: 26rem;">
+  <!-- Name input -->
+  <div data-mdb-input-init class="form-outline mb-4">
+    <input type="text" id="form4Example1" class="form-control" placeholder="Name"/>
+    <label class="form-label" for="form4Example1"></label>
+  </div>
+
+  <!-- Email input -->
+  <div data-mdb-input-init class="form-outline mb-4">
+    <input type="email" id="form4Example2" class="form-control" placeholder="Email Address" />
+    <label class="form-label" for="form4Example2"></label>
+  </div>
+
+  <!-- Message input -->
+  <div data-mdb-input-init class="form-outline mb-4">
+    <textarea class="form-control" id="form4Example3" rows="4" placeholder="Enter Your Message" ></textarea>
+    <label class="form-label" for="form4Example3"></label>
+  </div>
+
+  <!-- Checkbox -->
+  <div class="form-check d-flex justify-content-center mb-4">
+    <input
+      class="form-check-input me-2"
+      type="checkbox"
+      value=""
+      id="form4Example4"
+      checked
+    />
+    <label class="form-check-label" for="form4Example4">
+      Send me a copy of this message
+    </label>
+  </div>
+
+  <!-- Submit button -->
+  <button data-mdb-ripple-init type="button" class="btn btn-primary btn-block mb-4">Send</button>
+</form>
+</center>
+        <!-- footer  -->
+
+        <!-- Footer -->
+<footer class="text-center text-lg-start bg-body-tertiary text-muted">
+  <!-- Section: Social media -->
+  <section class="d-flex justify-content-center justify-content-lg-between p-4 border-bottom">
+    <!-- Left -->
+    <div class="me-5 d-none d-lg-block">
+      <span>Get connected with us on social networks:</span>
+    </div>
+    <!-- Left -->
+
+    <!-- Right -->
+    <div>
+      <a href="" class="me-4 text-reset">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+      <a href="" class="me-4 text-reset">
+        <i class="fab fa-twitter"></i>
+      </a>
+      <a href="" class="me-4 text-reset">
+        <i class="fab fa-google"></i>
+      </a>
+      <a href="" class="me-4 text-reset">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="" class="me-4 text-reset">
+        <i class="fab fa-linkedin"></i>
+      </a>
+      <a href="" class="me-4 text-reset">
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <!-- Right -->
+  </section>
+  <!-- Section: Social media -->
+
+  <!-- Section: Links  -->
+  <section class="">
+    <div class="container text-center text-md-start mt-5">
+      <!-- Grid row -->
+      <div class="row mt-3">
+        <!-- Grid column -->
+        <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
+          <!-- Content -->
+          <h6 class="text-uppercase fw-bold mb-4">
+                  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK4AAACUCAMAAAA9M+IXAAAA+VBMVEX///8IOHwJTJMJUpoJabUAYrIHL3IHNHdhhJJCf74IPYLw9PkIRIoIQIUHMnZPhcGOrtVGfL0AXrHW4e/2+vzn7vUAVq62yuIAWa9SisMAZbN4lcG90eYAU61XfYwAVaepwd6IoKoAKnDL2utKdYVscZYATKp3lKAAR5S7xdcAPYcALoDH0tYAJ3FieqtigbSjtb1nkcUAPIzX3uEANY2vvNIAJ312ns0tcrgAAF+ywcYACmQAQqeGpdCWq7OSpsYjWJaAlLdpg6xSbp86X5gcTImksMssO3o8U4kAGXKCiKSanrY4RH0AIoNSbacAF2dSYY4AMpMAFXoqHo7vAAAMgUlEQVR4nO2ba1fiyhKGIyYj2EjuXDLADgRBAlGSqImMkYuI16Ozz///MaeqEyCIe1SWGzxr5f0wQhLgSaW6urq6hmESJUqUKFGiRIkSJUqUKFGiRIkSJUq0nuSzNuhs2xgf1bVjHhyYncG2OT4mI7ufRZnbBvmYBs4Bxe0Y2yb5J7XHZP6aHJshrjleXCCfyFvAelvytXkzmZuyfX4Q4mYn6uzY2al5PlLf/vSG5Q6yN8PJzXAWCUadGa4ZHVKmp6lUyplMyT9+ycbk3lo3w+HwZqceRQKgjXCd0BvIyEyhss7x9g3ctXao9vfPD1W1Pdrfn+NmnclAJurQSUV63r553btchLtv3eXuO0g7w4XocD48OprRHh1vGxYe9WF9hru/kz0IlV1oDgu4o23Dgh6sOe7+QXYFd0Gbcr7DvPwYw6WOe2CajtNxTPM17ul3iL1nuTjuTue+c3M8Ho1G4+vsecdcwlW2zQqSn+a4Zud8MpUJUagIkc+eO+bCeZ1to6LOZoHM2r8+W4lUyvTaNCNcc3txbDG/3obOsHc/akeHiGwYhqxGj56cXc8C77O68vHNqPt0fThog7XaVkj7ctsO8QyPFzM+SBRtIaQi0/9QF949wixCbQ9Onp83yksmNznr5dfFxc39HsLm6iOEVWSvmOc0NpImVfwCdQB5Qj14N+Wkzk+do02H4OnFjx97e7m9XG4PcXMWjahyUJQiUn9GnPd1BFbH6BC7MW0wGVbq9R8/csi6h7i5OqUVfI4icsVKpZKv5CUtNDGPZGR0voR7ZG8Od2T9iOPWcYypGWpZTvNtXVYJUct6Bt5SYIF+yFmy7ml5U7TubT2O+wttK4tIy/lenILoJWriSgAOoYyOdpe0KVzl4SWG+4JZrUwdoeLRaZa4fVCXUGAfb0PyFByfcfOefj6BUAXP09cBvnuZ49bvICYRFoyoaQU8122lqarpVh8hbcob4M+dx3x3+ukfNdgiJ+W9NXCVOyvCzf0AxyUZoOVEMC3pVxvpuaqNHphY0OBsRYePTZ0ZbcqW1UgEJ+0P/CbhfIMhXl5fg9d9skLc+iH8lCDhoAIru61qyAkKX7S6DKOj/2p4M8dz9508T56fn3n+5MT2fv4MgoEwGAwEQdD1s7OzQqEMov8sJBRxWCh5b51EqW3RoJuzAEeWcPgDTjdNIRvV1tVVrdqoUvA+3E4RbseGnzmbLy2OIjnsrrP7l+OcOqenp5fNZhOC4F+vJIXK0JnQt9fKPB5fYJrYs3A9I8Iw4+DW+5Qv3YsmWKVPbd3oMUwJbkjSMTocg05CjcdjbxCAVadnOhg0Ll0vF16pbGt0Zqms47xgqF+Ie+HCEKgALTwilz79q1g2QOgNpLuM6mssx3/YLAWe11cOqk1bZlSvuF68/g3OC2EBnrCN4wxcAT0BH31cLh14hNHBvMV3512jQF1W4Fi/uXqx0PR5/1JYi1a5hdCwhzOE7GNcZZirxiotQ01ercGcB+YtvfOVQbOIAjeVy1zwxt2URHvNVKONgSyXg0/r4LkVlVGpJ6xeiP7QUJkArsr/mVZo2jpVIPGlN6y7vtoPT3WArf8GRw0kVvMBC3HnMUaee7CC3lBjDO49bxAqpZlz60VpvWf+ltTHW8uqo3WtB3hX0lj4cqVWXbiCx0mcOBsSXQhocILTNM0vvZbNhyqV/CKPNxfe8IfmjQ+p/fviF2Y4FPcRXVdDs7k49UaLB77il0SJzmOoHjWaLWYyGfG1YkfA/ZUC7wdfuronh5jeRLh1mPgNjc5YLhi3Fj5MQRINogpacclE5B3hrQpNQffFr1yAkkMrhguBwQDXZWWmC7i98Ao7HCaeJPILZUr8u8pIkCORL3TbV7iY3hhFGGkqBoAIVxab9K+uaVxcLPeeJEw7GPsr1xlLuLkZrhzDVfkm9eGA8zOfky/hY/HfiLhfgxs5A7vkDExQxGzG8CuGGtN7vgveq9pc2bDzXznWyGEYF0JcjAyYfBvxoaaKec7jK9KylYRA+LPAsoqncf7X1v3ah/VfViyQqSIEskKY30Rzg2xzzYo4HzF9F2+DxRzwDX+VouP5PK5F1C8vUirdx6cLK8R9UCAQwCDy6DTRmE0TRC4b89+FLKfVYwjmQYL8zyr7UmH2Edn72ujrjvcoLk7CkD+xkkJzg+pb17ZojoMrisofK02qL+kKdWIZgkjla8t/YYqzB+luGZwXHiT5c4qDWSb7569U/QrO1DCnSwX9reirQIK5ptXDBPIeQoMiwrSWgbm2SjPxV6IJZAtWsZDhvBf/Zc+mykiC8MYKUg2ky6ZfWP3cR/QbUrJw7UMXlvDtdOnzitelywlV8dBj3q860jI2Q0RJ8lfP2c1ALrDaeplltPgBBAVXlqIcojV6Macj/UZ4C3qeZenjVd4Xeq+uq69FypdgElgCrTeLREtLSCEhPcWFLoNTBT75vhteoUZLyz6j4g1hQCWDn3+WfWKfnPC8fcK/St14ng0jMrvWSriNCS9WRbDAjEthnBW6jah8U4OFeytaxffC8xwa98wJl+u7sGKHxfrp35EcjhV5WByv5MOxzJiWXRhGstfIhY3bqCxiYYUMBxJbDJR5WSRdnf2FwSdTWky+1edZWWR4MoIFewHCs/pRYxnUGfR5Gv0JkbuXWdHpFqul6A4wWRCsLTSq86JTA2sOBlb7OB/H2eB0XiP7vAcqfCXQg8UK6RP6vSjpWb/x4QQVNqqSqf1aIxL1Ylqk1lhcCsmnixLk0ec7dVTv8vJyHc8dxwum53RjGqMZqxVtGeHdbr/fxQGnFPyw7Iu0ZLhUMF0ngK411cnL5egLWvvU6RYKV7QLRhhfFbUsiHk8KNExrYy3VI5mHl4V+2ll2dDCar/k87bnwQQlauHuRNGj/D/NJdjNFfsZxVreSgk3ftSAC/dSwkWPFu2k+CEXbv3Et1JONkYL8ZNuVO3t1S26UbVz8Rhun3m+xLELaRLHCzRMqsfRRtXcITa5+678tqyX+4v7u7G1F25aHoYOK+u2VinSNFzK58WgHB5uP5vhtmXqevfUcWCa2GwnRvviaTw1VKK0L8JN1vpttNmgqLIe2CXbEwpwOjw0CKvQu0dDA1ZkxuBkN7WtJqJ2tIW98+uu/WacUae70Rb20fM36L+YNwjkrOvpCo8xfT6fF/i335e11H6Ryw2vBwtiYgyOh6mbRevQFinnWmluuTcnx+Px9bBz1DkYDiffrLlltXVoH3uHzJvsJJu92Y334nyHltOHFVzamDUcZm8m368xK972Zu7McMELhilEjgMf/dw27KumwmGnY1Lc4Q3YNpU1O+bz0JzzfoOmQmPRsjmW5fbjHfIOh7vgC0PnetpW5cmiZXP7kcywIt6XcF4lnX0wLvVdM2yADfMFbIj9BrgMedgB4PpTrN0YccEXZu3GzAB5nck3afVvH1rnd/N6SHt/OMQG5El2Mp8xpinHGX2DGTiU0r5ePGb1GFyXNuXFWuXb36hV/pUGzgEEhmy2820JlySnDv6f/psHM7k/B/33O/RCf0SkTfUdEppEiRIl+pzUaEdPIdFfBncEC3pZxlP0TTTRkW6t1apBmtGtoXD7kPToHwbPXLkboFXsy0q+WKn8bZQvi81m82/II8olqdm85JngMsNgAfySXtltNVpXV60+o/SquC+AdF3s2AHV0r3eGxte/wLu1LZZreSVZCPPBkHgEaas5VlB93RGKGJXllGs4IVuuuoSRSEKQ2ppujUFH2710jVsSK214DE1ahuZY5QM3b4r5zn6lohSVO0OcWWKqzTSs3KPmp7tc3arbq1Fmz7xSONqI7hkjmuAmEJY5Ke4GaNc1iXE7S+a49xqz3VdTD6B+6rlInYf3Pj1buK/jcv6vs8xuuRHebAQtfwjbg09062hy/Zxj6iBQy6Nb1y8FzjR2gxtDBe7sJZxRVH0KW6LWrGWBjogB+ui57ZcF22qXKWvaunWZmhjzkDfxp2B+m6e4objvlUjTDpqMOmnWyD0g1YLN8M3bd0QVxU5Xo3hhpGhT/sIFBxljXCkQYBQCXERF8910yudn/8yrpbhebHMFIocawciBLI87loa1LpKNV1z3T7guo2rLojp0j4TAvHAxVfddG9DuCXaoVLm8P8ocfCyzPucxAWMQLthDU7Cq9SrVhWQu+gD2M9J0i3qE+krpV91Z8FsE5LpZgQxqPClYhQKcEylvTnEiFwZxhf2E6n411UVV42OwhEIuLP3iRIlSpQoUaJEiRIlSpQoUaJEW9H/AGUVuyC840DgAAAAAElFTkSuQmCC" alt="Logo" width="30" height="24" class="d-inline-block align-text-top">
+
+            <i class="fas fa-gem me-3"></i>TechGear
+          </h6>
+          <p>
+            Your one stop destination for the latest tech
+          </p>
+        </div>
+        <!-- Grid column -->
+
+        <!-- Grid column -->
+        <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
+          <!-- Links -->
+          <h6 class="text-uppercase fw-bold mb-4">
+            Products
+          </h6>
+          <p>
+            <a href="#!" class="text-reset">Laptops</a>
+          </p>
+          <p>
+            <a href="#!" class="text-reset">Smartphones</a>
+          </p>
+          <p>
+            <a href="#!" class="text-reset">Accessories</a>
+          </p>
+          <p>
+            <a href="#!" class="text-reset">Smart Watches</a>
+          </p>
+        </div>
+        <!-- Grid column -->
+
+        <!-- Grid column -->
+        <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
+          <!-- Links -->
+          <h6 class="text-uppercase fw-bold mb-4">
+            Useful links
+          </h6>
+          <p>
+            <a href="#!" class="text-reset">Pricing</a>
+          </p>
+          <p>
+            <a href="#!" class="text-reset">Settings</a>
+          </p>
+          <p>
+            <a href="#!" class="text-reset">Orders</a>
+          </p>
+          <p>
+            <a href="#!" class="text-reset">Help</a>
+          </p>
+        </div>
+        <!-- Grid column -->
+
+        <!-- Grid column -->
+        <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
+          <!-- Links -->
+          <h6 class="text-uppercase fw-bold mb-4">Contact</h6>
+          <p><i class="fas fa-home me-3"></i> New York, NY 10012, US</p>
+          <p>
+            <i class="fas fa-envelope me-3"></i>
+            info@example.com
+          </p>
+          <p><i class="fas fa-phone me-3"></i> + 01 234 567 88</p>
+          <p><i class="fas fa-print me-3"></i> + 01 234 567 89</p>
+        </div>
+        <!-- Grid column -->
+      </div>
+      <!-- Grid row -->
+    </div>
+  </section>
+  <!-- Section: Links  -->
+
+  <!-- Copyright -->
+  <div class="text-center p-4" style="background-color: rgba(0, 0, 0, 0.05);">
+    © 2026 Copyright:
+    <a class="text-reset fw-bold" href="https://mdbootstrap.com/">TechGear.com</a>
+  </div>
+  <!-- Copyright -->
+</footer>
+<!-- Footer -->
+</body>
+</html>
